@@ -16,15 +16,14 @@ LON_VALID = (3.0, 8.0)                      # bounds of the Netherlands
 LAT_VALID = (50.0, 54.0)
 
 # Ride measures (Table 2)
-MOVING_KMH = 5        # km/h; mean speed above this value
+MOVING_KMH = 5        # km/h; moving above this speed (mean speed, road coverage)
 STOPPED_KMH = 1       # km/h; at or below this a sample counts as stopped
-MIN_MOVING_SAMPLES = 5
+MIN_POSITIONS = 5     # rides with fewer positions are skipped
 MAX_GAP_S = 5.0       # s; intervals of this length or more carry no weight
 URBAN_SPEED_LIMIT = 50  # km/h; at or below this a sample counts as urban
 
 # Ride selection
-SEGMENT_RADII_M = (50.0,)         # radius of the starting area, m
-SEGMENT_DEFAULT_RADIUS_M = 50.0
+SEGMENT_DEFAULT_RADIUS_M = 50.0   # radius of the starting area, m
 SEGMENT_WINDOW_PRIMARY = (20.0, 50.0)   # ride duration, min (inclusive)
 
 # U-turn detector

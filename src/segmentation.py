@@ -198,10 +198,7 @@ def segment_recording(ride: pd.DataFrame, centre: tuple[float, float],
             n_positions=int(b - a + 1),
         ))
 
-    frame = pd.DataFrame(records)
-    if frame.empty:
-        return frame
-    return frame
+    return pd.DataFrame(records)
 
 
 def segment_all(positions: pd.DataFrame, centre: tuple[float, float],

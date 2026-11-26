@@ -81,7 +81,7 @@ def detect_uturns(gps: pd.DataFrame, phys_by_row, road_by_row, geoms):
         phys = [phys_by_row[i] for i in idxs]
         roads = [road_by_row[i] for i in idxs]
         n = len(idxs)
-        if n < cfg.MIN_MOVING_SAMPLES:
+        if n < cfg.MIN_POSITIONS:
             continue
 
         gap = np.concatenate([[0.0], np.diff(t)])

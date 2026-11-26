@@ -6,13 +6,12 @@ national projected coordinate system, in metres.
 from __future__ import annotations
 
 import numpy as np
-from pyproj import Geod, Transformer
+from pyproj import Transformer
 
 import config as cfg
 
 _TO_RD = Transformer.from_crs(cfg.CRS_WGS84, cfg.CRS_RD, always_xy=True)
 _TO_WGS = Transformer.from_crs(cfg.CRS_RD, cfg.CRS_WGS84, always_xy=True)
-_GEOD = Geod(ellps="WGS84")
 
 
 def to_rd(lon, lat):
@@ -23,17 +22,6 @@ def to_rd(lon, lat):
 def to_wgs(x, y):
     """RD New x/y -> WGS84 lon/lat."""
     return _TO_WGS.transform(x, y)
-
-
-def planar_distance_m(x1, y1, x2, y2):
-    """Euclidean distance in a projected CRS, in metres."""
-    return np.hypot(np.asarray(x2) - np.asarray(x1), np.asarray(y2) - np.asarray(y1))
-
-
-def geodesic_distance_m(lon1, lat1, lon2, lat2):
-    """True distance over the WGS84 ellipsoid, in metres."""
-    _, _, d = _GEOD.inv(lon1, lat1, lon2, lat2)
-    return np.abs(d)
 
 
 # ---------------------------------------------------------------------------
@@ -53,9 +41,8 @@ def _valid_bearings(bearings) -> np.ndarray:
 
     Compaction has to happen before differencing. Differencing first and then
     discarding non-finite deltas would silently zero the turn: with headings
-    [10, nan, 200] both deltas are NaN, so the 190 degree turn disappears. Over
-    half of the samples below 25 km/h have no defined heading, which is exactly
-    the speed range in which U-turns occur.
+    [10, nan, 200] both deltas are NaN, so the 190 degree turn disappears. At
+    the low speeds of a U-turn, many positions have no defined heading.
     """
     b = np.asarray(bearings, dtype=float)
     return b[np.isfinite(b)]

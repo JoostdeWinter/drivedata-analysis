@@ -46,8 +46,8 @@ def load_positions(path) -> tuple[pd.DataFrame, dict]:
     return seg.order_positions(pos), counts
 
 
-def select_rides(positions: pd.DataFrame, centre) -> pd.DataFrame:
-    """Complete departures and returns within the duration window."""
+def select_rides(positions: pd.DataFrame, centre) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """All excursions, and the complete ones within the duration window (the rides)."""
     segments = seg.segment_all(positions, centre, [cfg.SEGMENT_DEFAULT_RADIUS_M])
     lo, hi = cfg.SEGMENT_WINDOW_PRIMARY
     rides = segments[(segments.status == seg.COMPLETE)

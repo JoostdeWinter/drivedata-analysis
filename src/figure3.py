@@ -6,8 +6,6 @@ and U-turn candidates are shown as arrows pointing at their location.
 """
 from __future__ import annotations
 
-from pathlib import Path
-
 import numpy as np
 
 import config as cfg
@@ -131,9 +129,9 @@ def draw(ax, fig, geoms, physical_key, seg_counts, uturns_xy, anchor,
          arrow_colour: str | None = None, ring_colour: str | None = None):
     """Draw the network, the traversed segments, the manoeuvres and the centre.
 
-    seg_counts maps a physical segment id to a count of the unit being plotted,
-    rides. count_label names that unit on the colour bar;
-    uturn_label and anchor_label name the two legend entries. Which manoeuvres
+    seg_counts maps a physical segment id to its number of rides. count_label
+    is the colour-bar label, and uturn_label and anchor_label name the two
+    legend entries. Which manoeuvres
     are passed in, and which are held back, is decided by the caller.
 
     Returns the drawn segment geometries and any further points that must stay
@@ -233,8 +231,8 @@ def finish_axes(ax, anchor, segments, extras=None,
     """Extent, kilometre ticks relative to the centre, labels and aspect.
 
     The frame is cropped to what is drawn, the traversed segments together with
-    any extra points, plus FIG3_MARGIN_M. Areas of the network that no ride or
-    ride reached fall outside the frame.
+    any extra points, plus FIG3_MARGIN_M. Areas of the network that no ride
+    reached fall outside the frame.
     """
     import matplotlib.pyplot as plt
 

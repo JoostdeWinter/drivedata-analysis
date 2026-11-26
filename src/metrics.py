@@ -31,7 +31,7 @@ def ride_metrics(g: pd.DataFrame) -> dict:
                         <= URBAN_SPEED_LIMIT; positions with an unknown limit
                         are excluded from numerator and denominator
     """
-    if len(g) < cfg.MIN_MOVING_SAMPLES:
+    if len(g) < cfg.MIN_POSITIONS:
         return {}
     spd = g["speed_kmh"].to_numpy(float)
     t = g["elapsed_s"].to_numpy(float)
