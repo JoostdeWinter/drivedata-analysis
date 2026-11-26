@@ -1,0 +1,8 @@
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+pyproj>=3.6
+shapely>=2.0
+networkx>=3.2
+geopandas>=1.0
+osmnx>=2.0
